@@ -17,5 +17,5 @@ database_id = "cb3b64de-19b7-4755-bf98-1d1431f1709f"
 crons = ["* * * * *"]
 
 [vars]
-FIREBASE_PROJECT_ID = "gen-lang-client-0732731116"
+FIREBASE_PROJECT_ID = "endless-hue-w4cnq"
 ADMIN_EMAIL = "teamsmtvisuals@gmail.com"
