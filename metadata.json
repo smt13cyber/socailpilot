@@ -1,0 +1,6 @@
+{
+  "name": "SocialPilot",
+  "description": "Complete social media management SaaS platform for connecting channels, creating AI-assisted content, scheduling posts, and publishing automatically from one workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,238 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Verified SocialPilot user account profile and workspace preferences.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 256 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "plan": { "type": "string", "enum": ["free", "pro", "agency"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "timezone": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "email", "displayName", "role", "plan", "status", "timezone", "createdAt", "updatedAt"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Explicit RBAC administrator registry document keyed by UID.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 256 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Workspace": {
+      "title": "Workspace",
+      "description": "User workspace containing channels, posts, and timezone configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "timezone": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "plan": { "type": "string", "enum": ["free", "pro", "agency"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "timezone", "plan", "createdAt", "updatedAt"]
+    },
+    "SocialAccount": {
+      "title": "SocialAccount",
+      "description": "Connected social media channel metadata without OAuth secrets or tokens.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "platform": { "type": "string", "enum": ["instagram", "facebook", "linkedin", "youtube", "pinterest", "tiktok", "x"] },
+        "accountName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "handle": { "type": "string", "maxLength": 100 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["connected", "expired", "setup_required", "disconnected"] },
+        "tokenExpiresAt": { "type": "string", "maxLength": 64 },
+        "lastSyncedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "workspaceId", "platform", "accountName", "handle", "avatarUrl", "status", "tokenExpiresAt", "lastSyncedAt", "createdAt", "updatedAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Social media post draft, scheduled item, or published record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "content": { "type": "string", "minLength": 1, "maxLength": 5000 },
+        "hashtagsText": { "type": "string", "maxLength": 1000 },
+        "mediaUrl": { "type": "string", "maxLength": 1000 },
+        "mediaType": { "type": "string", "enum": ["none", "image", "video"] },
+        "platforms": { "type": "array", "description": "Bounded list of target social platform keys (max 7)." },
+        "targetAccountIds": { "type": "array", "description": "Bounded list of target connected account IDs (max 20)." },
+        "status": { "type": "string", "enum": ["Draft", "Scheduled", "Processing", "Published", "Failed", "Cancelled"] },
+        "scheduledFor": { "type": "string", "maxLength": 64 },
+        "timezone": { "type": "string", "maxLength": 80 },
+        "publishedAt": { "type": "string", "maxLength": 64 },
+        "errorMessage": { "type": "string", "maxLength": 1000 },
+        "retryCount": { "type": "integer" },
+        "apiResponseId": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "workspaceId", "content", "hashtagsText", "mediaUrl", "mediaType", "platforms", "targetAccountIds", "status", "scheduledFor", "timezone", "publishedAt", "errorMessage", "retryCount", "apiResponseId", "createdAt", "updatedAt"]
+    },
+    "ScheduledJob": {
+      "title": "ScheduledJob",
+      "description": "Server-tracked background publishing job linked to a scheduled post.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "platform": { "type": "string", "enum": ["instagram", "facebook", "linkedin", "youtube", "pinterest", "tiktok", "x"] },
+        "accountId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["Pending", "Processing", "Published", "Failed", "Cancelled"] },
+        "runAt": { "type": "string", "maxLength": 64 },
+        "attempts": { "type": "integer" },
+        "maxAttempts": { "type": "integer" },
+        "lastError": { "type": "string", "maxLength": 1000 },
+        "apiResponseId": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "postId", "platform", "accountId", "status", "runAt", "attempts", "maxAttempts", "lastError", "apiResponseId", "createdAt", "updatedAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "User subscription plan state (Free active by default; paid tiers require payment provider).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "planId": { "type": "string", "enum": ["free", "pro", "agency"] },
+        "status": { "type": "string", "enum": ["active", "pending_payment", "cancelled"] },
+        "paymentProviderStatus": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "planId", "status", "paymentProviderStatus", "createdAt", "updatedAt"]
+    },
+    "Usage": {
+      "title": "Usage",
+      "description": "Account-level quota counters for channels, scheduled posts, and AI requests.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "connectedChannelsCount": { "type": "integer" },
+        "scheduledPostsThisCycle": { "type": "integer" },
+        "aiGenerationsCount": { "type": "integer" },
+        "cycleKey": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "connectedChannelsCount", "scheduledPostsThisCycle", "aiGenerationsCount", "cycleKey", "createdAt", "updatedAt"]
+    },
+    "AnalyticsRecord": {
+      "title": "AnalyticsRecord",
+      "description": "Real social platform engagement metrics synced from authorized APIs.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "accountId": { "type": "string", "maxLength": 128 },
+        "platform": { "type": "string", "enum": ["instagram", "facebook", "linkedin", "youtube", "pinterest", "tiktok", "x"] },
+        "postId": { "type": "string", "maxLength": 128 },
+        "likes": { "type": "integer" },
+        "comments": { "type": "integer" },
+        "shares": { "type": "integer" },
+        "reach": { "type": "integer" },
+        "impressions": { "type": "integer" },
+        "fetchedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "accountId", "platform", "postId", "likes", "comments", "shares", "reach", "impressions", "fetchedAt", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User workspace notification for publishing events or integration alerts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "type": { "type": "string", "enum": ["info", "success", "warning", "error"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "message", "type", "read", "createdAt", "updatedAt"]
+    },
+    "AdminSettings": {
+      "title": "AdminSettings",
+      "description": "Global platform plan limits and operational flags managed by admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "freeChannelLimit": { "type": "integer" },
+        "freeScheduledPerChannelLimit": { "type": "integer" },
+        "freeAiMonthlyLimit": { "type": "integer" },
+        "proChannelLimit": { "type": "integer" },
+        "proScheduledLimit": { "type": "integer" },
+        "agencyChannelLimit": { "type": "integer" },
+        "maintenanceMode": { "type": "boolean" },
+        "updatedBy": { "type": "string", "maxLength": 256 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "freeChannelLimit", "freeScheduledPerChannelLimit", "freeAiMonthlyLimit", "proChannelLimit", "proScheduledLimit", "agencyChannelLimit", "maintenanceMode", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable security and operational audit trail entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorEmail": { "type": "string", "maxLength": 256 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "resourceType": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "resourceId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "actorEmail", "action", "resourceType", "resourceId", "details", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/User" }, "description": "User profiles isolated to owner and admins." },
+    "/admins/{userId}": { "schema": { "$ref": "#/entities/Admin" }, "description": "Admin role registry documents." },
+    "/workspaces/{workspaceId}": { "schema": { "$ref": "#/entities/Workspace" }, "description": "User workspaces." },
+    "/socialAccounts/{accountId}": { "schema": { "$ref": "#/entities/SocialAccount" }, "description": "Connected social channel metadata (no OAuth tokens)." },
+    "/posts/{postId}": { "schema": { "$ref": "#/entities/Post" }, "description": "User posts across draft, scheduled, published, and failed states." },
+    "/scheduledJobs/{jobId}": { "schema": { "$ref": "#/entities/ScheduledJob" }, "description": "Scheduled publishing job states." },
+    "/subscriptions/{subId}": { "schema": { "$ref": "#/entities/Subscription" }, "description": "Plan subscription records." },
+    "/usage/{usageId}": { "schema": { "$ref": "#/entities/Usage" }, "description": "Account-level quota counters." },
+    "/analytics/{analyticsId}": { "schema": { "$ref": "#/entities/AnalyticsRecord" }, "description": "Authorized social platform analytics metrics." },
+    "/notifications/{notifId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "User workspace notifications." },
+    "/adminSettings/{settingId}": { "schema": { "$ref": "#/entities/AdminSettings" }, "description": "Global admin plan configuration." },
+    "/auditLogs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Immutable security audit logs." }
+  }
+}
