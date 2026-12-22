@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { AuthModal, type AuthModalMode } from './components/AuthModal';
 import { DashboardShell } from './components/DashboardShell';
@@ -6,6 +7,10 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { LandingPage } from './components/LandingPage';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ThemeProvider } from './contexts/ThemeContext';
+
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsOfService from './pages/TermsOfService';
+import DataDeletion from './pages/DataDeletion';
 
 function SocialPilotRouter() {
   const { authReady, user } = useAuth();
@@ -16,6 +21,20 @@ function SocialPilotRouter() {
     setAuthModalMode(mode);
     setAuthModalOpen(true);
   };
+
+  const path = window.location.pathname;
+
+  if (path === '/privacy-policy') {
+    return <PrivacyPolicy />;
+  }
+
+  if (path === '/terms-of-service') {
+    return <TermsOfService />;
+  }
+
+  if (path === '/data-deletion') {
+    return <DataDeletion />;
+  }
 
   if (!authReady) {
     return (
