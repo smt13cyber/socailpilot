@@ -22,11 +22,10 @@ export default function PrivacyPolicy() {
               1. Introduction
             </h2>
             <p>
-              Welcome to SocialPilot. We provide social media
-              management tools that help users manage and publish
-              content to their connected social media accounts.
-              This Privacy Policy explains how we collect, use,
-              store and protect information.
+              Welcome to SocialPilot. SocialPilot provides social
+              media management tools that help users manage,
+              schedule and publish content to their connected
+              social media accounts.
             </p>
           </div>
 
@@ -35,26 +34,26 @@ export default function PrivacyPolicy() {
               2. Information We Collect
             </h2>
             <p>
-              We may collect account information such as name,
-              email address, profile information, connected
-              Instagram account information and content you
-              choose to manage through SocialPilot.
+              Depending on the features you use, we may collect
+              your name, email address, account information,
+              connected Instagram profile information and
+              content you choose to manage through SocialPilot.
             </p>
           </div>
 
           <div>
             <h2 className="text-xl font-semibold mb-2">
-              3. Instagram Data
+              3. Instagram Information
             </h2>
             <p>
-              When you connect Instagram, SocialPilot may access
-              information permitted by the permissions you grant,
-              including profile information, media publishing
-              capabilities and other authorized account data.
+              When you connect your Instagram account, SocialPilot
+              may access information authorized through the
+              permissions you grant, including profile details
+              and content publishing capabilities.
             </p>
             <p>
-              We use this information only to provide the
-              Instagram-related features requested by you.
+              We use authorized information to provide the
+              Instagram features requested by you.
             </p>
           </div>
 
@@ -66,8 +65,9 @@ export default function PrivacyPolicy() {
               <li>To provide SocialPilot services.</li>
               <li>To connect authorized social media accounts.</li>
               <li>To schedule and publish user-approved content.</li>
-              <li>To improve security and prevent misuse.</li>
+              <li>To maintain account security.</li>
               <li>To provide customer support.</li>
+              <li>To improve our services.</li>
             </ul>
           </div>
 
@@ -78,7 +78,7 @@ export default function PrivacyPolicy() {
             <p>
               We do not sell personal information. Information
               may be shared with service providers necessary
-              to operate SocialPilot or where required by law.
+              to operate SocialPilot or when required by law.
             </p>
           </div>
 
@@ -87,8 +87,9 @@ export default function PrivacyPolicy() {
               6. Data Security
             </h2>
             <p>
-              We take reasonable measures to protect information
-              against unauthorized access, loss and misuse.
+              We take reasonable security measures to protect
+              information against unauthorized access,
+              disclosure, alteration and misuse.
             </p>
           </div>
 
@@ -97,8 +98,9 @@ export default function PrivacyPolicy() {
               7. Data Retention and Deletion
             </h2>
             <p>
-              We retain information only as long as necessary
-              for the purposes described in this policy.
+              We retain personal information only for as long
+              as necessary for the purposes described in this
+              policy and applicable legal requirements.
               Users may request deletion of their account
               information and connected data.
             </p>
@@ -110,21 +112,33 @@ export default function PrivacyPolicy() {
             </h2>
             <p>
               SocialPilot integrates with third-party services,
-              including Meta and Instagram. Their privacy
-              practices are governed by their own policies.
+              including Meta and Instagram. Your use of those
+              services is also subject to their respective
+              privacy policies and terms.
             </p>
           </div>
 
           <div>
             <h2 className="text-xl font-semibold mb-2">
-              9. Contact Us
+              9. Your Privacy Rights
+            </h2>
+            <p>
+              You may contact us to request access, correction
+              or deletion of your personal information,
+              subject to applicable laws.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-xl font-semibold mb-2">
+              10. Contact Us
             </h2>
             <p>
               For privacy questions or data deletion requests,
-              contact us at:
+              contact us:
             </p>
-            <p>
-              Email: [YOUR SUPPORT EMAIL]
+            <p className="font-medium mt-2">
+              Email: smtmafia510@gmail.com
             </p>
           </div>
 
